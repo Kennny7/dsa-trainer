@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111622" />
+      <stop offset="100%" stop-color="#1B2335" />
+    </linearGradient>
+    <linearGradient id="edgeGrad" x1="48" y1="44" x2="208" y2="212" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bgGrad)" />
+  <rect x="6" y="6" width="244" height="244" rx="50" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="4" />
+  <polygon points="128,48 202,168 54,168" stroke="url(#edgeGrad)" stroke-width="9" stroke-linejoin="round" />
+  <line x1="128" y1="48" x2="128" y2="204" stroke="#93C5FD" stroke-width="7" stroke-linecap="round" />
+  <line x1="54" y1="168" x2="128" y2="128" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" />
+  <line x1="202" y1="168" x2="128" y2="128" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" />
+  <line x1="54" y1="168" x2="128" y2="204" stroke="#2563EB" stroke-width="6" stroke-linecap="round" />
+  <line x1="202" y1="168" x2="128" y2="204" stroke="#2563EB" stroke-width="6" stroke-linecap="round" />
+  <circle cx="128" cy="48" r="18" fill="#3B82F6" stroke="#DBEAFE" stroke-width="4" />
+  <circle cx="128" cy="128" r="15" fill="#38BDF8" stroke="#E0F2FE" stroke-width="4" />
+  <circle cx="54" cy="168" r="16" fill="#60A5FA" stroke="#EFF6FF" stroke-width="4" />
+  <circle cx="202" cy="168" r="16" fill="#60A5FA" stroke="#EFF6FF" stroke-width="4" />
+  <circle cx="128" cy="204" r="13" fill="#E2E8F0" stroke="#1E293B" stroke-width="4" />
+</svg>
