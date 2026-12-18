@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="980" height="540" rx="12" fill="#0F1115" stroke="#2C3344" stroke-width="2" />
+  <!-- Top bar -->
+  <rect x="12" y="12" width="956" height="44" rx="6" fill="#151821" stroke="#2C3344" />
+  <circle cx="34" cy="34" r="10" fill="#3B82F6" />
+  <text x="54" y="39" fill="#EDF2F7" font-size="13" font-weight="700">DSA Trainer</text>
+  <rect x="598" y="22" width="76" height="24" rx="4" fill="#1C202B" stroke="#2C3344" />
+  <text x="612" y="38" fill="#B0BAC9" font-size="10">AST Check</text>
+  <rect x="682" y="22" width="74" height="24" rx="4" fill="#1C202B" stroke="#2C3344" />
+  <text x="698" y="38" fill="#EDF2F7" font-size="10">Run Tests</text>
+  <rect x="764" y="22" width="62" height="24" rx="4" fill="#60A5FA" />
+  <text x="779" y="38" fill="#0B1120" font-size="10" font-weight="700">Submit</text>
+  <rect x="836" y="22" width="68" height="24" rx="4" fill="#1C202B" stroke="#2C3344" />
+  <text x="846" y="38" fill="#EDF2F7" font-size="10">AI Mentor</text>
+  <rect x="912" y="22" width="44" height="24" rx="4" fill="#1C202B" stroke="#2C3344" />
+  <text x="920" y="38" fill="#B0BAC9" font-size="10">Gear</text>
+
+  <!-- Left Sidebar -->
+  <rect x="12" y="66" width="204" height="462" rx="6" fill="#151821" stroke="#2C3344" />
+  <text x="26" y="90" fill="#B0BAC9" font-size="11" font-weight="700">ROADMAP &amp; EXPLORER</text>
+  <rect x="24" y="102" width="54" height="36" rx="4" fill="#1C202B" />
+  <rect x="86" y="102" width="54" height="36" rx="4" fill="#1C202B" />
+  <rect x="148" y="102" width="54" height="36" rx="4" fill="#1C202B" />
+  <rect x="24" y="152" width="180" height="26" rx="4" fill="#1C202B" stroke="#2C3344" />
+  <text x="34" y="169" fill="#9AA6B8" font-size="10">Search streamed problems...</text>
+  <rect x="24" y="192" width="180" height="44" rx="4" fill="#1C202B" stroke="#60A5FA" />
+  <text x="34" y="211" fill="#EDF2F7" font-size="11" font-weight="600">Two Sum</text>
+  <text x="34" y="227" fill="#4ADE80" font-size="9">Easy | Arrays &amp; Hashing</text>
+  <rect x="24" y="244" width="180" height="44" rx="4" fill="#1C202B" stroke="#2C3344" />
+  <text x="34" y="263" fill="#EDF2F7" font-size="11">LRU Cache</text>
+  <text x="34" y="279" fill="#FBBF24" font-size="9">Medium | Design / OOP</text>
+  <rect x="24" y="296" width="180" height="44" rx="4" fill="#1C202B" stroke="#2C3344" />
+  <text x="34" y="315" fill="#EDF2F7" font-size="11">Word Search II</text>
+  <text x="34" y="331" fill="#F87171" font-size="9">Hard | Tries / Backtracking</text>
+
+  <!-- Center Statement Pane -->
+  <rect x="226" y="66" width="290" height="462" rx="6" fill="#151821" stroke="#2C3344" />
+  <text x="242" y="94" fill="#EDF2F7" font-size="14" font-weight="700">Problem Statement</text>
+  <rect x="242" y="108" width="258" height="108" rx="5" fill="#1C202B" />
+  <text x="254" y="132" fill="#B0BAC9" font-size="10">Markdown specification streamed</text>
+  <text x="254" y="148" fill="#B0BAC9" font-size="10">from Hugging Face / Codeforces /</text>
+  <text x="254" y="164" fill="#B0BAC9" font-size="10">AtCoder and cached in Redis.</text>
+  <text x="242" y="242" fill="#B0BAC9" font-size="11" font-weight="700">EXAMPLES &amp; CONSTRAINTS</text>
+  <rect x="242" y="254" width="258" height="90" rx="5" fill="#1C202B" />
+  <text x="242" y="370" fill="#B0BAC9" font-size="11" font-weight="700">TARGET COMPLEXITY &amp; TIE-IN</text>
+  <rect x="242" y="382" width="124" height="50" rx="5" fill="#1C202B" />
+  <rect x="376" y="382" width="124" height="50" rx="5" fill="#1C202B" />
+  <rect x="242" y="444" width="258" height="68" rx="5" fill="#1C202B" />
+
+  <!-- Right Monaco + Console -->
+  <rect x="526" y="66" width="442" height="276" rx="6" fill="#151821" stroke="#3B82F6" />
+  <text x="542" y="88" fill="#9AA6B8" font-size="10" font-family="Consolas, monospace">solution.py (Monaco Editor - Python 3.12)</text>
+  <text x="542" y="120" fill="#60A5FA" font-size="11" font-family="Consolas, monospace">class Solution:</text>
+  <text x="562" y="140" fill="#EDF2F7" font-size="11" font-family="Consolas, monospace">def solve(self, items: list[int]) -&gt; int:</text>
+  <text x="582" y="160" fill="#9AA6B8" font-size="11" font-family="Consolas, monospace">seen_values: dict[int, int] = {}</text>
+  <text x="582" y="180" fill="#4ADE80" font-size="11" font-family="Consolas, monospace">return len(seen_values)</text>
+
+  <rect x="526" y="352" width="442" height="176" rx="6" fill="#151821" stroke="#2C3344" />
+  <text x="542" y="376" fill="#EDF2F7" font-size="11" font-weight="700">Test Results  |  AST &amp; Complexity  |  Terminal</text>
+  <rect x="542" y="390" width="98" height="44" rx="4" fill="#1C202B" />
+  <text x="552" y="408" fill="#9AA6B8" font-size="9">Typing Style</text>
+  <text x="552" y="424" fill="#4ADE80" font-size="10" font-weight="700">Static (100%)</text>
+  <rect x="648" y="390" width="98" height="44" rx="4" fill="#1C202B" />
+  <text x="658" y="408" fill="#9AA6B8" font-size="9">Paradigm</text>
+  <text x="658" y="424" fill="#60A5FA" font-size="10" font-weight="700">OOP</text>
+  <rect x="754" y="390" width="98" height="44" rx="4" fill="#1C202B" />
+  <text x="764" y="408" fill="#9AA6B8" font-size="9">Est. Time</text>
+  <text x="764" y="424" fill="#EDF2F7" font-size="10" font-weight="700">O(n)</text>
+  <rect x="860" y="390" width="94" height="44" rx="4" fill="#1C202B" />
+  <text x="870" y="408" fill="#9AA6B8" font-size="9">Est. Space</text>
+  <text x="870" y="424" fill="#EDF2F7" font-size="10" font-weight="700">O(n)</text>
+  <rect x="542" y="446" width="412" height="66" rx="4" fill="#1C202B" />
+  <text x="554" y="472" fill="#4ADE80" font-size="11" font-weight="700">PASS: Public + Hidden Test Suite | Next SM-2 Review: 6d</text>
+  <text x="554" y="494" fill="#9AA6B8" font-size="10">Runtime: 12.4 ms | Peak Memory: 148 KB | Sandbox: docker_exec</text>
+</svg>
