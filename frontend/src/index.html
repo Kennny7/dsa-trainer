@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>DSA Trainer | Python Interview Workbench</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var storedScheme = localStorage.getItem("color-scheme");
+        var metaElement = document.querySelector('meta[name="color-scheme"]');
+        if (metaElement) {
+          metaElement.content = storedScheme !== null ? storedScheme : "dark";
+        }
+      } catch (storageError) {
+        var fallbackMeta = document.querySelector('meta[name="color-scheme"]');
+        if (fallbackMeta) {
+          fallbackMeta.content = "dark";
+        }
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="app-icon.svg" />
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>
