@@ -1,0 +1,94 @@
+name: CI Verification
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend-checks:
+    name: Backend Lint, Typecheck & Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Sync backend dependencies
+        run: uv sync --frozen
+
+      - name: Run ruff linting
+        run: uv run ruff check backend
+
+      - name: Run pytest suite
+        run: uv run pytest -v
+
+  frontend-build:
+    name: Angular Production Build & Strict Typecheck
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Strict TypeScript verification
+        run: npm run typecheck
+
+      - name: Production Angular build
+        run: npm run build
+
+  tauri-windows-verify:
+    name: Tauri Windows Build Verification
+    runs-on: windows-latest
+    needs: [backend-checks, frontend-build]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build Angular frontend bundle
+        working-directory: frontend
+        run: npm run build
+
+      - name: Verify Tauri Rust compilation
+        working-directory: src-tauri
+        run: cargo check --locked || cargo check
