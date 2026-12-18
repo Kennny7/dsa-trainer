@@ -1,0 +1,162 @@
+<div class="h-screen w-screen flex flex-col overflow-hidden" style="background-color: var(--surface-canvas)">
+  <a href="#workspace-main" class="skip-link visually-hidden">Skip to workspace</a>
+
+  <header
+    class="ide-panel border-b h-12 px-3 flex items-center justify-between shrink-0 gap-3"
+    style="border-color: var(--border-subtle)"
+  >
+    <div class="flex items-center gap-2.5 min-w-0">
+      <app-brand-logo [pixelSize]="26"></app-brand-logo>
+      <div class="leading-tight truncate">
+        <span class="font-bold text-sm tracking-tight" style="color: var(--text-primary)">DSA Trainer</span>
+        <span class="ml-2 text-[10px] font-mono uppercase px-1.5 py-0.5 rounded ide-elevated border" style="color: var(--text-secondary)">
+          {{ state.profile()?.target_role_track ?? "swe_faang" }}
+        </span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button
+        type="button"
+        class="ide-button-ghost rounded px-2.5 py-1 text-xs inline-flex items-center gap-1.5"
+        [disabled]="!state.selectedProblem()"
+        (click)="state.saveCurrentSnapshot()"
+      >
+        <lucide-icon [img]="saveIcon" [size]="13" aria-hidden="true"></lucide-icon>
+        Save Draft
+      </button>
+
+      <button
+        type="button"
+        class="ide-button-ghost rounded px-2.5 py-1 text-xs inline-flex items-center gap-1.5"
+        [disabled]="!state.editorSourceCode()"
+        (click)="state.runAstInspection(); state.activeConsoleTab.set('ast')"
+      >
+        <lucide-icon [img]="cpuIcon" [size]="13" aria-hidden="true"></lucide-icon>
+        Analyze AST
+      </button>
+
+      <button
+        type="button"
+        class="ide-button-ghost rounded px-2.5 py-1 text-xs inline-flex items-center gap-1.5 border"
+        style="border-color: var(--border-subtle)"
+        [disabled]="!state.selectedProblem() || state.isExecuting()"
+        (click)="state.executeCode(false)"
+      >
+        <lucide-icon [img]="playIcon" [size]="13" aria-hidden="true"></lucide-icon>
+        {{ state.isExecuting() ? "Running..." : "Run Tests" }}
+      </button>
+
+      <button
+        type="button"
+        class="ide-button-primary rounded px-3 py-1 text-xs font-semibold inline-flex items-center gap-1.5"
+        [disabled]="!state.selectedProblem() || state.isExecuting()"
+        (click)="state.executeCode(true)"
+      >
+        <lucide-icon [img]="submitIcon" [size]="13" aria-hidden="true"></lucide-icon>
+        Submit
+      </button>
+
+      <span class="w-px h-5 mx-1" style="background-color: var(--border-subtle)" aria-hidden="true"></span>
+
+      <button
+        type="button"
+        class="ide-button-ghost rounded px-2 py-1 text-xs inline-flex items-center gap-1.5"
+        [attr.aria-pressed]="state.mentorDrawerOpen()"
+        (click)="state.mentorDrawerOpen.set(!state.mentorDrawerOpen())"
+      >
+        <lucide-icon [img]="botIcon" [size]="14" aria-hidden="true"></lucide-icon>
+        AI Mentor
+      </button>
+
+      <button
+        type="button"
+        class="ide-button-ghost rounded px-2 py-1 text-xs inline-flex items-center gap-1"
+        aria-label="Open onboarding and track goals"
+        (click)="openOnboarding()"
+      >
+        <lucide-icon [img]="goalIcon" [size]="14" aria-hidden="true"></lucide-icon>
+      </button>
+
+      <button
+        type="button"
+        class="ide-button-ghost rounded px-2 py-1 text-xs inline-flex items-center gap-1"
+        [attr.aria-label]="themeService.resolvedTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+        (click)="themeService.toggleOppositeTheme()"
+      >
+        <lucide-icon
+          [img]="themeService.resolvedTheme() === 'dark' ? sunIcon : moonIcon"
+          [size]="14"
+          aria-hidden="true"
+        ></lucide-icon>
+      </button>
+
+      <button
+        type="button"
+        class="ide-button-ghost rounded px-2 py-1 text-xs inline-flex items-center gap-1"
+        aria-label="Open settings and API keys"
+        (click)="openSettings()"
+      >
+        <lucide-icon [img]="settingsIcon" [size]="14" aria-hidden="true"></lucide-icon>
+      </button>
+    </div>
+  </header>
+
+  @if (state.statusBannerMessage()) {
+    <div
+      role="status"
+      aria-live="polite"
+      class="px-3 py-1.5 text-xs border-b flex items-center justify-between"
+      style="background-color: var(--surface-elevated); border-color: var(--status-warn); color: var(--status-warn)"
+    >
+      <span>{{ state.statusBannerMessage() }}</span>
+      <button type="button" class="text-[11px] underline" (click)="state.statusBannerMessage.set('')">
+        Dismiss
+      </button>
+    </div>
+  }
+
+  <main id="workspace-main" class="flex-1 flex min-h-0 overflow-hidden">
+    <app-roadmap-sidebar></app-roadmap-sidebar>
+
+    <div class="flex-1 grid grid-cols-12 min-w-0 min-h-0 overflow-hidden">
+      <div class="col-span-5 min-w-0 min-h-0 h-full overflow-hidden">
+        <app-problem-statement-pane></app-problem-statement-pane>
+      </div>
+
+      <div class="col-span-7 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
+        <div class="flex-[1.35] min-h-0 flex flex-col ide-panel">
+          <div class="px-3 py-1.5 border-b flex items-center justify-between text-[11px]" style="border-color: var(--border-subtle); color: var(--text-secondary)">
+            <span class="font-mono">solution.py (Python 3.12)</span>
+            @if (state.latestAstReport(); as ast) {
+              <div class="flex items-center gap-2 font-mono">
+                <span>{{ ast.typing_style }}</span>
+                <span>|</span>
+                <span>{{ ast.detected_paradigm }}</span>
+                <span>|</span>
+                <span>{{ ast.estimated_time_complexity }}</span>
+              </div>
+            }
+          </div>
+          <div class="flex-1 min-h-0">
+            <app-monaco-editor-host
+              [codeValue]="state.editorSourceCode()"
+              (codeChange)="handleCodeUpdate($event)"
+            ></app-monaco-editor-host>
+          </div>
+        </div>
+
+        <div class="flex-1 min-h-0 overflow-hidden">
+          <app-execution-console-pane></app-execution-console-pane>
+        </div>
+      </div>
+    </div>
+
+    @if (state.mentorDrawerOpen()) {
+      <app-ai-mentor-drawer></app-ai-mentor-drawer>
+    }
+  </main>
+
+  <app-onboarding-wizard-dialog></app-onboarding-wizard-dialog>
+  <app-settings-modal-dialog></app-settings-modal-dialog>
+</div>
