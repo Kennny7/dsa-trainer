@@ -1,0 +1,89 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: dsa-trainer-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-dsa_trainer}
+      POSTGRES_USER: ${POSTGRES_USER:-dsa_trainer_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dsa_trainer_dev_password}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - dsa_trainer_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dsa_trainer_user} -d ${POSTGRES_DB:-dsa_trainer}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: dsa-trainer-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - dsa_trainer_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  sandbox:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.sandbox
+    image: dsa-trainer-sandbox:latest
+    container_name: dsa-trainer-sandbox
+    restart: unless-stopped
+    network_mode: "none"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 256m
+    cpus: 1.0
+    command: ["sleep", "infinity"]
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.api
+    image: dsa-trainer-api:latest
+    container_name: dsa-trainer-api
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      POSTGRES_DSN: postgresql+asyncpg://${POSTGRES_USER:-dsa_trainer_user}:${POSTGRES_PASSWORD:-dsa_trainer_dev_password}@postgres:5432/${POSTGRES_DB:-dsa_trainer}
+      REDIS_URL: redis://redis:6379/0
+      SANDBOX_MODE: ${SANDBOX_MODE:-docker_exec}
+      SANDBOX_CONTAINER_NAME: dsa-trainer-sandbox
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/live', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    profiles:
+      - full
+
+volumes:
+  dsa_trainer_postgres_data:
+  dsa_trainer_redis_data:
