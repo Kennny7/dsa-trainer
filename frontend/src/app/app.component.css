@@ -1,0 +1,10 @@
+.skip-link:focus-visible {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: var(--brand-accent);
+  color: var(--brand-accent-contrast);
+}
