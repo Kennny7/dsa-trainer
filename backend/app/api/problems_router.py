@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from typing import cast
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
@@ -27,6 +26,7 @@ from app.services.problem_service import (
     fetch_problem_detail_with_cache,
     list_problems_with_cache,
 )
+from app.services.spaced_repetition import normalize_study_track_id
 
 problems_router = APIRouter(prefix="/api/v1/problems", tags=["Problems"])
 
@@ -43,7 +43,7 @@ async def list_problems(
 ) -> ProblemListResponse:
     """Stream filtered problems from enabled external APIs cached in Redis."""
 
-    role_track: RoleTrackId = "swe_faang"
+    role_track: RoleTrackId = "core_algorithms"
     solved_identifiers: set[str] = set()
     bookmarked_identifiers: set[str] = set()
     due_identifiers: set[str] = set()
@@ -51,7 +51,7 @@ async def list_problems(
 
     try:
         profile = await fetch_or_create_primary_profile(database_session)
-        role_track = cast(RoleTrackId, profile.target_role_track)
+        role_track = normalize_study_track_id(profile.target_role_track)
 
         snapshot_rows = (
             await database_session.execute(
@@ -105,13 +105,13 @@ async def get_problem_detail(
 ) -> ProblemDetail:
     """Fetch full statement, starter code, examples, and test suite for a problem."""
 
-    role_track: RoleTrackId = "swe_faang"
+    role_track: RoleTrackId = "core_algorithms"
     saved_snapshot_code: str | None = None
     is_bookmarked = False
 
     try:
         profile = await fetch_or_create_primary_profile(database_session)
-        role_track = cast(RoleTrackId, profile.target_role_track)
+        role_track = normalize_study_track_id(profile.target_role_track)
     except Exception:
         profile = None
 
