@@ -1,10 +1,10 @@
 export type SkillLevel = "beginner" | "intermediate" | "advanced";
 
 export type RoleTrackId =
-  | "swe_faang"
-  | "python_backend"
-  | "ai_ml"
-  | "data_engineer"
+  | "core_algorithms"
+  | "design_patterns"
+  | "optimization_dp"
+  | "foundations"
   | "default_balanced";
 
 export type ThemePreference = "dark" | "light" | "system";
