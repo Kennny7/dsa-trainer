@@ -224,7 +224,7 @@ import { WorkspaceStateService } from "../../core/services/workspace_state.servi
         <div class="flex-1 overflow-y-auto themed-scroller p-3 space-y-2.5">
           <div class="text-[11px]" style="color: var(--text-secondary)">
             Ordered by priority for track:
-            <strong style="color: var(--text-primary)">{{ state.profile()?.target_role_track ?? "swe_faang" }}</strong>
+            <strong style="color: var(--text-primary)">{{ state.profile()?.target_role_track ?? "core_algorithms" }}</strong>
           </div>
           @for (topic of state.progressSummary()?.topics ?? []; track topic.topic_name) {
             <button
