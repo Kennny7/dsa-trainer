@@ -15,7 +15,7 @@
 
 ## Overview
 
-**DSA Trainer** is a native Windows desktop application built to train software engineers step-by-step in Python Data Structures and Algorithms (DSA) for top-tier technical interviews (Google, Meta, Python/Backend, AI/ML, and Data Engineering roles).
+**DSA Trainer** is a native Windows desktop application built to train software engineers step-by-step in Data Structures and Algorithms (DSA) using Python for technical interviews and general problem-solving mastery.
 
 It combines a VS Code / Cursor-inspired Monaco IDE with real-time Python AST static analysis, isolated Dockerized test execution, PostgreSQL 17 persistence, Redis problem caching, pluggable external problem APIs, SM-2 spaced repetition, and a Socratic AI Interview Mentor compatible with both self-hosted OpenAI-compatible servers and major cloud providers.
 
@@ -41,7 +41,7 @@ It combines a VS Code / Cursor-inspired Monaco IDE with real-time Python AST sta
 | AST Analysis | Real-time typing style score, Procedural/OOP/Functional paradigm classification, OOP design hints, and Big-O complexity estimates |
 | Problem Sources | Zero bundled datasets; streaming plugin architecture for Hugging Face Datasets Server, Codeforces, AtCoder/Kenkoooo, LeetCode Session, and Custom APIs |
 | AI Mentor | Socratic 5-stage interviewer mode supporting OpenAI-compatible servers (with automatic `/v1` suffix normalization), OpenAI, Anthropic, Google Gemini, Ollama, and offline fallback |
-| Study Engine | Adaptive onboarding tracks (SWE FAANG, Python/Backend, AI/ML, Data Engineer) + SuperMemo-2 spaced repetition |
+| Study Engine | Adaptive study tracks (Core Algorithms, Design Patterns, Optimization & DP, Foundations) + SuperMemo-2 spaced repetition |
 | CI/CD | Automated GitHub Actions checks (`ruff`, `pytest`, Angular production build, Tauri Windows check) and tagged Windows release publishing |
 
 ## Quickstart (Windows PowerShell)
