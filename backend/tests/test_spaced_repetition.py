@@ -62,9 +62,9 @@ def test_quality_score_and_role_weights() -> None:
     assert compute_quality_score(False, 90, 0.6) == 2
     assert compute_quality_score(False, 90, 0.2) == 1
 
-    assert get_topic_priority_weight("swe_faang", "Graphs") > get_topic_priority_weight(
-        "data_engineer", "Graphs"
+    assert get_topic_priority_weight("optimization_dp", "Dynamic Programming") > (
+        get_topic_priority_weight("foundations", "Dynamic Programming")
     )
-    assert get_topic_priority_weight("data_engineer", "Sliding Window") > get_topic_priority_weight(
-        "swe_faang", "Sliding Window"
+    assert get_topic_priority_weight("foundations", "Arrays & Hashing") > (
+        get_topic_priority_weight("optimization_dp", "Arrays & Hashing")
     )
