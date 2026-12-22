@@ -108,7 +108,7 @@ import { WorkspaceStateService } from "../../core/services/workspace_state.servi
           <div class="ide-elevated rounded-md border p-3 space-y-2">
             <div class="flex items-center gap-1.5 text-xs font-semibold" style="color: var(--text-primary)">
               <lucide-icon [img]="shieldIcon" [size]="14" style="color: var(--brand-accent)" aria-hidden="true"></lucide-icon>
-              Target Complexity &amp; Role Tie-In
+              Target Complexity &amp; Engineering Tie-In
             </div>
             <div class="grid grid-cols-2 gap-2 text-xs font-mono">
               <div class="rounded border p-2 ide-panel">
