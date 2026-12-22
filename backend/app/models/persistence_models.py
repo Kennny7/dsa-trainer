@@ -39,7 +39,7 @@ class UserProfileRecord(PersistenceBase):
     )
     display_name: Mapped[str] = mapped_column(String(120), default="Interview Candidate")
     skill_level: Mapped[str] = mapped_column(String(32), default="intermediate")
-    target_role_track: Mapped[str] = mapped_column(String(64), default="swe_faang")
+    target_role_track: Mapped[str] = mapped_column(String(64), default="core_algorithms")
     daily_target_problems: Mapped[int] = mapped_column(Integer, default=2)
     preferred_theme: Mapped[str] = mapped_column(String(16), default="dark")
     onboarding_completed: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -78,7 +78,9 @@ class OnboardingGoalRecord(PersistenceBase):
         UUID(as_uuid=True), ForeignKey("user_profiles.profile_id", ondelete="CASCADE")
     )
     topic_focus_list: Mapped[list[str]] = mapped_column(JSON, default=list)
-    preset_label: Mapped[str] = mapped_column(String(120), default="Balanced FAANG SWE Core")
+    preset_label: Mapped[str] = mapped_column(
+        String(120), default="Core Algorithms & Data Structures"
+    )
     diagnostic_notes: Mapped[str] = mapped_column(Text, default="")
     target_interview_weeks: Mapped[int] = mapped_column(Integer, default=8)
     created_at: Mapped[datetime] = mapped_column(
