@@ -22,7 +22,6 @@ from app.schemas.api_schemas import (
     OnboardingRequest,
     ProgressSummaryResponse,
     RoadmapTopicProgress,
-    RoleTrackId,
     SkillLevel,
     SpacedRepetitionItem,
     ThemePreference,
@@ -31,6 +30,7 @@ from app.schemas.api_schemas import (
 from app.services.spaced_repetition import (
     DEFAULT_ONBOARDING_PRESETS,
     get_topic_priority_weight,
+    normalize_study_track_id,
 )
 
 onboarding_router = APIRouter(prefix="/api/v1", tags=["Onboarding & Progress"])
@@ -48,7 +48,7 @@ async def fetch_or_create_primary_profile(
         profile = UserProfileRecord(
             display_name="Interview Candidate",
             skill_level="intermediate",
-            target_role_track="swe_faang",
+            target_role_track="core_algorithms",
             daily_target_problems=2,
             preferred_theme="dark",
             onboarding_completed=False,
@@ -59,7 +59,7 @@ async def fetch_or_create_primary_profile(
             OnboardingGoalRecord(
                 profile_id=profile.profile_id,
                 topic_focus_list=list(ALL_DSA_TOPICS),
-                preset_label="Balanced FAANG SWE Core",
+                preset_label="Core Algorithms & Data Structures",
                 target_interview_weeks=8,
             )
         )
@@ -75,11 +75,11 @@ def _default_offline_profile() -> UserProfileResponse:
         profile_id="00000000-0000-0000-0000-000000000000",
         display_name="Interview Candidate",
         skill_level="intermediate",
-        target_role_track="swe_faang",
+        target_role_track="core_algorithms",
         daily_target_problems=2,
         target_interview_weeks=8,
         topic_focus_list=list(ALL_DSA_TOPICS),
-        preset_label="Balanced FAANG SWE Core",
+        preset_label="Core Algorithms & Data Structures",
         preferred_theme="dark",
         onboarding_completed=False,
         database_connected=False,
@@ -113,11 +113,15 @@ async def get_learner_profile(
             profile_id=str(profile.profile_id),
             display_name=profile.display_name,
             skill_level=cast(SkillLevel, profile.skill_level),
-            target_role_track=cast(RoleTrackId, profile.target_role_track),
+            target_role_track=normalize_study_track_id(profile.target_role_track),
             daily_target_problems=profile.daily_target_problems,
             target_interview_weeks=latest_goal.target_interview_weeks if latest_goal else 8,
             topic_focus_list=latest_goal.topic_focus_list if latest_goal else list(ALL_DSA_TOPICS),
-            preset_label=latest_goal.preset_label if latest_goal else "Balanced FAANG SWE Core",
+            preset_label=(
+                latest_goal.preset_label
+                if latest_goal
+                else "Core Algorithms & Data Structures"
+            ),
             preferred_theme=cast(ThemePreference, profile.preferred_theme),
             onboarding_completed=profile.onboarding_completed,
             database_connected=True,
@@ -191,7 +195,7 @@ async def get_progress_summary(
     now_utc = datetime.now(tz=UTC)
     try:
         profile = await fetch_or_create_primary_profile(database_session)
-        role_track = cast(RoleTrackId, profile.target_role_track)
+        role_track = normalize_study_track_id(profile.target_role_track)
 
         sr_statement = (
             select(SpacedRepetitionScheduleRecord)
@@ -291,7 +295,7 @@ async def get_progress_summary(
                     solved_count=0,
                     due_review_count=0,
                     attempted_count=0,
-                    priority_weight=get_topic_priority_weight("swe_faang", topic_name),
+                    priority_weight=get_topic_priority_weight("core_algorithms", topic_name),
                     mastery_percentage=0,
                 )
                 for topic_name in ALL_DSA_TOPICS
