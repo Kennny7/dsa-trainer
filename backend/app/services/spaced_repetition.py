@@ -1,4 +1,4 @@
-"""SM-2 spaced-repetition scheduler and role-track curriculum weighting."""
+"""SM-2 spaced-repetition scheduler and all-purpose study-track curriculum weighting."""
 
 from __future__ import annotations
 
@@ -7,29 +7,29 @@ from datetime import UTC, datetime, timedelta
 
 from app.schemas.api_schemas import ALL_DSA_TOPICS, OnboardingPreset, RoleTrackId
 
-ROLE_TRACK_TOPIC_WEIGHTS: dict[RoleTrackId, dict[str, float]] = {
-    "swe_faang": {
-        "Graphs": 1.6,
-        "Dynamic Programming": 1.6,
-        "Trees": 1.5,
-        "Backtracking": 1.4,
+STUDY_TRACK_TOPIC_WEIGHTS: dict[RoleTrackId, dict[str, float]] = {
+    "core_algorithms": {
+        "Graphs": 1.5,
+        "Dynamic Programming": 1.5,
+        "Trees": 1.45,
+        "Backtracking": 1.35,
         "Binary Search": 1.3,
         "Heap / Priority Queue": 1.3,
         "Sliding Window": 1.25,
-        "Arrays & Hashing": 1.2,
+        "Arrays & Hashing": 1.25,
         "Two Pointers": 1.2,
         "Stack": 1.2,
         "Linked Lists": 1.15,
         "Tries": 1.15,
         "Greedy": 1.15,
     },
-    "python_backend": {
-        "Arrays & Hashing": 1.65,
+    "design_patterns": {
+        "Arrays & Hashing": 1.6,
         "Tries": 1.5,
         "Linked Lists": 1.45,
         "Heap / Priority Queue": 1.4,
         "Stack": 1.35,
-        "Sliding Window": 1.35,
+        "Sliding Window": 1.3,
         "Trees": 1.3,
         "Graphs": 1.25,
         "Binary Search": 1.2,
@@ -38,55 +38,55 @@ ROLE_TRACK_TOPIC_WEIGHTS: dict[RoleTrackId, dict[str, float]] = {
         "Dynamic Programming": 1.0,
         "Backtracking": 0.95,
     },
-    "ai_ml": {
+    "optimization_dp": {
+        "Dynamic Programming": 1.65,
         "Graphs": 1.6,
-        "Heap / Priority Queue": 1.55,
-        "Dynamic Programming": 1.45,
-        "Arrays & Hashing": 1.4,
-        "Sliding Window": 1.35,
-        "Tries": 1.3,
-        "Trees": 1.3,
-        "Binary Search": 1.25,
-        "Backtracking": 1.2,
-        "Two Pointers": 1.15,
-        "Greedy": 1.15,
-        "Stack": 1.1,
+        "Backtracking": 1.45,
+        "Heap / Priority Queue": 1.4,
+        "Greedy": 1.35,
+        "Binary Search": 1.3,
+        "Trees": 1.25,
+        "Sliding Window": 1.2,
+        "Tries": 1.15,
+        "Two Pointers": 1.1,
+        "Arrays & Hashing": 1.1,
+        "Stack": 1.05,
         "Linked Lists": 0.95,
     },
-    "data_engineer": {
+    "foundations": {
         "Arrays & Hashing": 1.65,
-        "Sliding Window": 1.6,
-        "Heap / Priority Queue": 1.45,
+        "Two Pointers": 1.5,
+        "Sliding Window": 1.45,
+        "Stack": 1.35,
         "Binary Search": 1.35,
-        "Trees": 1.35,
-        "Greedy": 1.3,
-        "Two Pointers": 1.25,
-        "Stack": 1.15,
-        "Graphs": 1.1,
-        "Tries": 1.1,
-        "Linked Lists": 1.0,
-        "Dynamic Programming": 0.95,
-        "Backtracking": 0.85,
+        "Linked Lists": 1.25,
+        "Trees": 1.25,
+        "Greedy": 1.2,
+        "Heap / Priority Queue": 1.1,
+        "Tries": 1.0,
+        "Graphs": 1.0,
+        "Backtracking": 0.9,
+        "Dynamic Programming": 0.85,
     },
     "default_balanced": {topic_name: 1.25 for topic_name in ALL_DSA_TOPICS},
 }
 
-ROLE_SYSTEM_DESIGN_TIE_INS: dict[RoleTrackId, str] = {
-    "swe_faang": (
-        "Interview tie-in: Explain how your complexity scales to 10^7 items and where "
-        "CPU cache locality or early-exit invariants matter."
+STUDY_TRACK_SYSTEM_DESIGN_TIE_INS: dict[RoleTrackId, str] = {
+    "core_algorithms": (
+        "Engineering tie-in: Explain how your complexity scales to large inputs and where "
+        "memory locality or early-exit invariants matter."
     ),
-    "python_backend": (
-        "Backend tie-in: Discuss thread safety, O(1) dictionary/deque memory bounds, "
-        "and how this structure maps to LRU caches, rate limiters, or request routing."
+    "design_patterns": (
+        "Design tie-in: Discuss invariant encapsulation, O(1) lookup/eviction bounds, "
+        "and how this structure maps to caches, indexes, or schedulers."
     ),
-    "ai_ml": (
-        "AI/ML tie-in: Relate this pattern to batch tensor indexing, beam search heaps, "
-        "A* pathfinding, or memory-bounded streaming tokenizers."
+    "optimization_dp": (
+        "Optimization tie-in: Contrast top-down memoization vs bottom-up tabulation, "
+        "state compression opportunities, and pruning conditions."
     ),
-    "data_engineer": (
-        "Data tie-in: Connect this algorithm to external merge-sort, tumbling/sliding "
-        "stream windows, interval compaction, and B-Tree index scans."
+    "foundations": (
+        "Problem-solving tie-in: Trace your edge cases on empty, single-element, "
+        "duplicate, and boundary inputs before optimizing."
     ),
     "default_balanced": (
         "System tie-in: Articulate the trade-off between pre-processing time, auxiliary "
@@ -96,21 +96,21 @@ ROLE_SYSTEM_DESIGN_TIE_INS: dict[RoleTrackId, str] = {
 
 DEFAULT_ONBOARDING_PRESETS: tuple[OnboardingPreset, ...] = (
     OnboardingPreset(
-        preset_id="preset-balanced-faang",
-        title="Balanced FAANG SWE Core",
-        description="Full-spectrum interview readiness across Graphs, DP, Trees, and core patterns.",
+        preset_id="preset-core-algorithms",
+        title="Core Algorithms & Data Structures",
+        description="All-purpose readiness across Graphs, DP, Trees, and essential problem patterns.",
         skill_level="intermediate",
-        target_role_track="swe_faang",
+        target_role_track="core_algorithms",
         daily_target_problems=2,
         target_interview_weeks=8,
         topic_focus_list=list(ALL_DSA_TOPICS),
     ),
     OnboardingPreset(
-        preset_id="preset-python-backend",
-        title="Python / Backend Architect",
-        description="Prioritizes Hash Maps, OOP data structures, Tries, Heaps, and API-scale efficiency.",
+        preset_id="preset-design-patterns",
+        title="Design & Data Structure Patterns",
+        description="Prioritizes Hash Maps, custom data structures, Tries, Heaps, and state design.",
         skill_level="intermediate",
-        target_role_track="python_backend",
+        target_role_track="design_patterns",
         daily_target_problems=2,
         target_interview_weeks=6,
         topic_focus_list=[
@@ -125,40 +125,40 @@ DEFAULT_ONBOARDING_PRESETS: tuple[OnboardingPreset, ...] = (
         ],
     ),
     OnboardingPreset(
-        preset_id="preset-ai-ml",
-        title="AI / ML Engineering Track",
-        description="Focuses on matrix/grid search, priority queues, streaming windows, and optimization.",
-        skill_level="intermediate",
-        target_role_track="ai_ml",
+        preset_id="preset-optimization-dp",
+        title="Optimization & Dynamic Programming",
+        description="Emphasizes dynamic programming, graph search, backtracking, heaps, and greedy proofs.",
+        skill_level="advanced",
+        target_role_track="optimization_dp",
         daily_target_problems=2,
         target_interview_weeks=8,
         topic_focus_list=[
-            "Arrays & Hashing",
             "Binary Search",
-            "Sliding Window",
             "Heap / Priority Queue",
+            "Backtracking",
             "Trees",
-            "Tries",
             "Graphs",
             "Dynamic Programming",
+            "Greedy",
         ],
     ),
     OnboardingPreset(
-        preset_id="preset-data-engineer",
-        title="Data Engineer Essentials",
-        description="Focuses on hashing, streaming windows, interval merging, heaps, and tree indexing.",
+        preset_id="preset-foundations",
+        title="Foundations & Problem Solving",
+        description="Builds fluency with arrays, hashing, pointers, sliding windows, stacks, and trees.",
         skill_level="beginner",
-        target_role_track="data_engineer",
+        target_role_track="foundations",
         daily_target_problems=2,
         target_interview_weeks=6,
         topic_focus_list=[
             "Arrays & Hashing",
             "Two Pointers",
             "Sliding Window",
+            "Stack",
             "Binary Search",
-            "Heap / Priority Queue",
-            "Greedy",
+            "Linked Lists",
             "Trees",
+            "Greedy",
         ],
     ),
 )
@@ -232,18 +232,26 @@ def compute_next_sm2_schedule(
     )
 
 
-def get_topic_priority_weight(role_track: RoleTrackId, topic_name: str) -> float:
-    """Return the priority multiplier for a topic under the selected target role track."""
+def normalize_study_track_id(raw_track_value: str | None) -> RoleTrackId:
+    """Coerce persisted or unknown track identifiers to a valid study track ID."""
 
-    track_weights = ROLE_TRACK_TOPIC_WEIGHTS.get(
-        role_track, ROLE_TRACK_TOPIC_WEIGHTS["default_balanced"]
+    if raw_track_value in STUDY_TRACK_TOPIC_WEIGHTS:
+        return raw_track_value  # type: ignore[return-value]
+    return "core_algorithms"
+
+
+def get_topic_priority_weight(role_track: RoleTrackId, topic_name: str) -> float:
+    """Return the priority multiplier for a topic under the selected study track."""
+
+    track_weights = STUDY_TRACK_TOPIC_WEIGHTS.get(
+        role_track, STUDY_TRACK_TOPIC_WEIGHTS["default_balanced"]
     )
     return track_weights.get(topic_name, 1.0)
 
 
 def get_system_design_tie_in(role_track: RoleTrackId) -> str:
-    """Return concise role-specific architectural context for a problem."""
+    """Return concise architectural context tailored to the selected study track."""
 
-    return ROLE_SYSTEM_DESIGN_TIE_INS.get(
-        role_track, ROLE_SYSTEM_DESIGN_TIE_INS["default_balanced"]
+    return STUDY_TRACK_SYSTEM_DESIGN_TIE_INS.get(
+        role_track, STUDY_TRACK_SYSTEM_DESIGN_TIE_INS["default_balanced"]
     )
