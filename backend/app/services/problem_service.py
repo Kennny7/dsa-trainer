@@ -49,7 +49,7 @@ def build_problem_detail_cache_key(provider_name: str, external_id: str) -> str:
 async def list_problems_with_cache(
     runtime_config: EffectiveRuntimeConfiguration,
     redis_cache: RedisProblemCache,
-    role_track: RoleTrackId = "swe_faang",
+    role_track: RoleTrackId = "core_algorithms",
     provider_filter: str | None = None,
     topic_filter: str | None = None,
     difficulty_filter: str | None = None,
@@ -136,7 +136,7 @@ async def fetch_problem_detail_with_cache(
     external_id: str,
     runtime_config: EffectiveRuntimeConfiguration,
     redis_cache: RedisProblemCache,
-    role_track: RoleTrackId = "swe_faang",
+    role_track: RoleTrackId = "core_algorithms",
 ) -> ProblemDetail | None:
     """Fetch full problem details from Redis cache or its owning provider plugin."""
 
