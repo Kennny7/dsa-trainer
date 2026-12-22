@@ -11,19 +11,19 @@ When PostgreSQL 17 is connected on first launch, the Onboarding Wizard opens aut
 Choose a **One-Click Default Preset** or customize:
 
 - **Skill Level:** Beginner (syntax & core logic), Intermediate (standard patterns), or Advanced (hard optimizations and edge cases).
-- **Target Role Track:** Re-ranks problem priority weights and injects role-specific system design tie-ins inside every problem statement:
-  - *SWE (Google / FAANG Core)*: Emphasizes Graphs, DP, Trees, Backtracking, and strict Big-O bounds.
-  - *Python / Backend Developer*: Emphasizes Hash Maps, OOP data structures (LRU Cache, Tries, Rate Limiters), Heaps, and API-scale efficiency.
-  - *AI / Machine Learning Engineer*: Emphasizes Graphs/A*, Heaps, DP, streaming windows, and memory efficiency.
-  - *Data Engineer*: Emphasizes Hash Maps, Sliding Windows, Greedy intervals, Heaps, and Tree indexing.
+- **Study Track:** Re-ranks problem priority weights and injects relevant engineering tie-ins inside every problem statement:
+  - *Core Algorithms & Data Structures*: Balanced mastery across Graphs, DP, Trees, Backtracking, and core patterns.
+  - *Design & Data Structure Patterns*: Emphasizes Hash Maps, custom data structures, Tries, Heaps, and state design.
+  - *Optimization & Dynamic Programming*: Emphasizes DP, graph search, backtracking, heaps, and greedy proofs.
+  - *Foundations & Problem Solving*: Emphasizes arrays, hashing, two pointers, sliding windows, stacks, and trees.
 - **Topic Focus Selection:** Select the DSA categories you want to emphasize this cycle.
 
 ---
 
 ## 2. Using the Multi-Pane IDE
 
-- **Left Sidebar (Problems & Roadmap):** Search streamed problems, filter by topic/difficulty, inspect solved/due/bookmark indicators, or switch to the **Roadmap** tab to view mastery progress bars weighted for your target role.
-- **Center Pane (Problem Statement):** Displays the streamed problem specification, examples, constraints, target Big-O complexity, and role-specific system design tie-in.
+- **Left Sidebar (Problems & Roadmap):** Search streamed problems, filter by topic/difficulty, inspect solved/due/bookmark indicators, or switch to the **Roadmap** tab to view mastery progress bars weighted for your selected study track.
+- **Center Pane (Problem Statement):** Displays the streamed problem specification, examples, constraints, target Big-O complexity, and an engineering tie-in note.
 - **Right Top Pane (Monaco Python Editor):** Full VS Code/Cursor-grade Python 3.12 editing with bracket pair colorization, minimap, and synchronized Dark/Light theming. Click **Save Draft** to persist your snapshot in PostgreSQL.
 - **Right Bottom Pane (Console Tabs):**
   - **Test Results:** Displays public test results on **Run Tests** and public + hidden test results on **Submit**, plus optional custom JSON input/expected output overrides.
