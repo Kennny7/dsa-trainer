@@ -95,7 +95,7 @@ import { WorkspaceStateService } from "../../core/services/workspace_state.servi
             </select>
           </div>
           <div>
-            <label for="role-track-select" class="block font-medium mb-1">Target Role Track</label>
+            <label for="role-track-select" class="block font-medium mb-1">Study Track</label>
             <select
               id="role-track-select"
               [ngModel]="targetRoleTrack()"
@@ -103,10 +103,10 @@ import { WorkspaceStateService } from "../../core/services/workspace_state.servi
               class="w-full px-2.5 py-1.5 rounded border ide-elevated"
               style="color: var(--text-primary)"
             >
-              <option value="swe_faang">Software Engineer (Google / FAANG Core)</option>
-              <option value="python_backend">Python / Backend Developer</option>
-              <option value="ai_ml">AI / Machine Learning Engineer</option>
-              <option value="data_engineer">Data Engineer</option>
+              <option value="core_algorithms">Core Algorithms &amp; Data Structures</option>
+              <option value="design_patterns">Design &amp; Data Structure Patterns</option>
+              <option value="optimization_dp">Optimization &amp; Dynamic Programming</option>
+              <option value="foundations">Foundations &amp; Problem Solving</option>
               <option value="default_balanced">Default Balanced Core</option>
             </select>
           </div>
@@ -206,10 +206,10 @@ export class OnboardingWizardDialogComponent {
 
   readonly displayName = signal<string>("Interview Candidate");
   readonly skillLevel = signal<SkillLevel>("intermediate");
-  readonly targetRoleTrack = signal<RoleTrackId>("swe_faang");
+  readonly targetRoleTrack = signal<RoleTrackId>("core_algorithms");
   readonly dailyTarget = signal<number>(2);
   readonly targetWeeks = signal<number>(8);
-  readonly presetLabel = signal<string>("Balanced FAANG SWE Core");
+  readonly presetLabel = signal<string>("Core Algorithms & Data Structures");
   readonly preferredTheme = signal<ThemePreference>("dark");
   readonly selectedTopics = signal<string[]>([...ALL_DSA_TOPICS]);
   readonly isSaving = signal<boolean>(false);
