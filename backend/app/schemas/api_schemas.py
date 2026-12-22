@@ -14,7 +14,13 @@ from app.core.configuration import (
 )
 
 SkillLevel = Literal["beginner", "intermediate", "advanced"]
-RoleTrackId = Literal["swe_faang", "python_backend", "ai_ml", "data_engineer", "default_balanced"]
+RoleTrackId = Literal[
+    "core_algorithms",
+    "design_patterns",
+    "optimization_dp",
+    "foundations",
+    "default_balanced",
+]
 ThemePreference = Literal["dark", "light", "system"]
 DifficultyLabel = Literal["Easy", "Medium", "Hard"]
 
@@ -69,11 +75,11 @@ class OnboardingRequest(BaseModel):
 
     display_name: str = Field(default="Interview Candidate", min_length=1, max_length=120)
     skill_level: SkillLevel = "intermediate"
-    target_role_track: RoleTrackId = "swe_faang"
+    target_role_track: RoleTrackId = "core_algorithms"
     daily_target_problems: int = Field(default=2, ge=1, le=12)
     target_interview_weeks: int = Field(default=8, ge=1, le=52)
     topic_focus_list: list[str] = Field(default_factory=lambda: list(ALL_DSA_TOPICS))
-    preset_label: str = "Balanced FAANG SWE Core"
+    preset_label: str = "Core Algorithms & Data Structures"
     diagnostic_notes: str = ""
     preferred_theme: ThemePreference = "dark"
 
